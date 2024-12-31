@@ -25,8 +25,14 @@ describe('Simple Quiz App', () => {
 
     it('loads a new question when the next button is clicked', () => {
         cy.get('#question').invoke('text').then(text1 => {
-            // cy.wait(5000);
+            // Select and submit an answer first
+            cy.get('#answer-list li:nth-child(3) input').check();
+            cy.get('#submit').click();
+            cy.wait(1000);
+            // Then click next
             cy.get('#next').click({force: true});
+            
+            // Verify new question is different
             cy.get('#question').invoke('text').should('not.eq', text1);
         });
     });
