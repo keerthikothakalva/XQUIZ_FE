@@ -72,7 +72,7 @@ const optionsContainer = document.getElementById("optionsContainer");
 const submitBtn = document.getElementById("submitBtn");
 const nextBtn = document.getElementById("nextBtn");
 
-// Initial render
+
 renderQuestion();
 
 // Submit button
