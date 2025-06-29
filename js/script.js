@@ -1,3 +1,7 @@
+const link = document.createElement("link");
+link.rel = "stylesheet";
+link.href = "style.css";
+document.head.appendChild(link);
 // Sample data
 const questions = [
     {
@@ -58,3 +62,71 @@ submitButton.addEventListener("click", () => {
 
 nextButton.addEventListener("click", () => {
 });
+
+
+let currentQuestionIndex = 0;
+let score = 0;
+
+const questionContainer = document.getElementById("questionContainer");
+const optionsContainer = document.getElementById("optionsContainer");
+const submitBtn = document.getElementById("submitBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+// Initial render
+renderQuestion();
+
+// Submit button
+submitBtn.addEventListener("click", () => {
+  const selected = document.querySelector('input[name="option"]:checked');
+  if (!selected) {
+    alert("Please select an answer!");
+    return;
+  }
+
+  const selectedIndex = parseInt(selected.value);
+  const correctIndex = questions[currentQuestionIndex].correct;
+
+  const labels = document.querySelectorAll(".option");
+  labels[correctIndex].classList.add("correct");
+
+  if (selectedIndex === correctIndex) {
+    score++;
+  }
+
+  submitBtn.style.display = "none";
+  nextBtn.style.display = "inline-block";
+});
+
+// Next button
+nextBtn.addEventListener("click", () => {
+  currentQuestionIndex++;
+
+  if (currentQuestionIndex >= questions.length) {
+    alert(`Quiz finished! Your score is: ${score}/${questions.length}`);
+    currentQuestionIndex = 0;
+    score = 0;
+  }
+
+  renderQuestion();
+  submitBtn.style.display = "inline-block";
+  nextBtn.style.display = "none";
+});
+
+function renderQuestion() {
+  const current = questions[currentQuestionIndex];
+  questionContainer.innerText = current.text;
+
+  optionsContainer.innerHTML = "";
+  current.options.forEach((option, index) => {
+    const label = document.createElement("label");
+    label.className = "option";
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "option";
+    radio.value = index;
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(" " + option));
+    optionsContainer.appendChild(label);
+  });
+}
