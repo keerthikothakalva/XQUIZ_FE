@@ -1,6 +1,6 @@
 describe('Simple Quiz App', () => {
     beforeEach(() => {
-        cy.visit('http://localhost:3000/')  
+        cy.visit('http://3.110.127.13:8081/')  
     });
 
     it('displays a question with multiple answers', () => {
